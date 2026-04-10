@@ -14,7 +14,7 @@ const getAttr = (distance, maxDist, minVal, maxVal) => {
 function TextPressure({
   text,
   fontFamily = "Compressa VF",
-  fontUrl = "https://res.cloudinary.com/dr6lvwubh/raw/upload/v1529908256/CompressaPRO-GX.woff2",
+  fontUrl = "",
   width = true,
   weight = true,
   italic = true,
@@ -26,6 +26,7 @@ function TextPressure({
   strokeColor = "#6f7d75",
   className = "",
   minFontSize = 42,
+  maxFontSize = null,
 }) {
   const containerRef = useRef(null);
   const titleRef = useRef(null);
@@ -82,8 +83,11 @@ function TextPressure({
         height: containerHeight,
       } = containerRef.current.getBoundingClientRect();
 
-      let nextFontSize = containerWidth / Math.max(chars.length / 2.15, 1);
+      let nextFontSize = containerWidth / Math.max(chars.length / 2.1, 1);
       nextFontSize = Math.max(nextFontSize, minFontSize);
+      if (typeof maxFontSize === "number") {
+        nextFontSize = Math.min(nextFontSize, maxFontSize);
+      }
 
       setFontSize(nextFontSize);
       setScaleY(1);
@@ -106,12 +110,20 @@ function TextPressure({
 
     setSize();
     window.addEventListener("resize", handleResize);
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined" && containerRef.current
+        ? new ResizeObserver(handleResize)
+        : null;
+    if (resizeObserver && containerRef.current) {
+      resizeObserver.observe(containerRef.current);
+    }
 
     return () => {
       window.removeEventListener("resize", handleResize);
+      resizeObserver?.disconnect();
       window.clearTimeout(timeoutRef.current);
     };
-  }, [chars.length, minFontSize, scale]);
+  }, [chars.length, maxFontSize, minFontSize, scale]);
 
   useEffect(() => {
     let frameId;
@@ -167,10 +179,14 @@ function TextPressure({
   const styleElement = useMemo(
     () => (
       <style>{`
-        @font-face {
+        ${
+          fontUrl
+            ? `@font-face {
           font-family: '${fontFamily}';
           src: url('${fontUrl}');
           font-style: normal;
+        }`
+            : ""
         }
 
         .text-pressure-flex {

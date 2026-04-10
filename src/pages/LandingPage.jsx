@@ -1,82 +1,141 @@
 import React, { useRef } from "react";
-import {
-  motion,
-  useScroll,
-  useSpring,
-  useTransform,
-} from "framer-motion";
-import { Reveal } from "../components/Reveal";
-import { SectionHeading } from "../components/SectionHeading";
+import { motion, useScroll, useSpring } from "framer-motion";
 import TextPressure from "../components/TextPressure";
-import { faqs, features, setupSteps } from "../data/content";
+import {
+  audiences,
+  differentiators,
+  faqItems,
+  setupSteps,
+  workspaceAreas,
+} from "../data/content";
 
-const marqueeItems = [
-  "For agencies",
-  "For internal teams",
-  "For client work",
-  "For structured delivery",
-  "For daily operations",
-];
+function Reveal({ children, delay = 0, className = "" }) {
+  return (
+    <motion.div
+      className={className}
+      initial={{ opacity: 0, y: 22 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.25 }}
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay }}
+    >
+      {children}
+    </motion.div>
+  );
+}
 
-function PrimaryButton({
-  className = "",
-  secondary = false,
-  href = "#buy-link",
-  children,
-}) {
+function Button({ href = "#buy-link", secondary = false, children }) {
   return (
     <motion.a
       href={href}
-      className={`button ${secondary ? "button-secondary" : ""} ${className}`}
-      whileHover={{ y: -3, scale: 1.01 }}
+      className={`btn ${secondary ? "btn-g" : "btn-d"}`}
+      whileHover={{ y: -1 }}
       whileTap={{ scale: 0.98 }}
-      transition={{ type: "spring", stiffness: 340, damping: 22 }}
+      transition={{ type: "spring", stiffness: 320, damping: 24 }}
     >
-      <span>{children}</span>
-      <span aria-hidden="true" className="button-arrow">
-        ↗
-      </span>
+      {children}
+      <span className="barr">↗</span>
     </motion.a>
   );
 }
 
-function PreviewPanel() {
+function Header() {
+  return (
+    <header className="header">
+      <div className="wrap header-in">
+        <a href="#top" className="logo">
+          <div className="logo-mark">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M28 28h16v44M28 28l28 44M56 28h16"
+                stroke="white"
+                strokeWidth="10"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </div>
+          Agency Workspace
+        </a>
+        <nav>
+          <a href="#clarity">What It Is</a>
+          <a href="#flow">How It Works</a>
+          <a href="#inside">Inside</a>
+          <a href="#diff">Why Different</a>
+        </nav>
+        <a href="#buy-link" className="hcta">
+          Get Template ↗
+        </a>
+      </div>
+    </header>
+  );
+}
+
+function HeroPreview() {
   return (
     <motion.div
-      className="preview-shell"
-      initial={{ opacity: 0, scale: 0.96, rotateX: 10 }}
-      whileInView={{ opacity: 1, scale: 1, rotateX: 0 }}
-      viewport={{ once: true, amount: 0.35 }}
-      transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+      className="preview"
+      initial={{ opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.3 }}
+      transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
     >
-      <div className="preview-topline">
-        <span>Workspace Preview</span>
-        <span>Placeholder media</span>
+      <div className="pbar">
+        <span className="pd" />
+        <span className="pd" />
+        <span className="pd" />
+        <div className="purl">agency-workspace.notion.site</div>
       </div>
-      <div className="preview-grid">
-        <div className="preview-sidebar">
-          <span>Dashboard</span>
-          <span>Projects</span>
-          <span>Tasks</span>
-          <span>Knowledge</span>
-        </div>
-        <div className="preview-main">
-          <div className="preview-stat-row">
-            <div />
-            <div />
-            <div />
+
+      <div className="pui">
+        <aside className="psb">
+          <div className="psb-ws">
+            <div className="psb-icon">A</div>
+            <div className="psb-name">Agency Workspace</div>
           </div>
-          <div className="preview-canvas">
-            <div className="preview-canvas-header">
-              <span>Agency Notion Board</span>
-              <span>Replace with screenshot or video</span>
+          <div className="psb-sec">
+            <div className="psb-lbl">Workspace</div>
+            <div className="pni on">
+              <span className="pni-ic">⌂</span>
+              Homebase
             </div>
-            <div className="preview-cards">
-              <div />
-              <div />
-              <div />
-              <div />
+            <div className="pni">
+              <span className="pni-ic">✓</span>
+              Task Directory
             </div>
+            <div className="pni">
+              <span className="pni-ic">◫</span>
+              Project Directory
+            </div>
+            <div className="pni">
+              <span className="pni-ic">◎</span>
+              Clients
+            </div>
+          </div>
+        </aside>
+
+        <div className="pm">
+          <div className="pm-bc">Workspace / Homebase</div>
+          <div className="pm-title">Today&apos;s client work</div>
+          <div className="pm-callout">
+            <span>●</span>
+            Use Homebase to review priority tasks, active projects, and the
+            client work that needs attention today.
+          </div>
+          <div className="pm-lbl">Priority tasks</div>
+          <div className="ptask">
+            <span className="pchk" />
+            Final homepage revisions
+            <span className="ptag to">Today</span>
+          </div>
+          <div className="ptask">
+            <span className="pchk" />
+            Send client feedback round
+            <span className="ptag tb">Client</span>
+          </div>
+          <div className="ptask">
+            <span className="pchk" />
+            Review project scope
+            <span className="ptag tg">Open</span>
           </div>
         </div>
       </div>
@@ -84,25 +143,16 @@ function PreviewPanel() {
   );
 }
 
-function ScreenshotPlaceholder({ label, tall = false }) {
+function SectionIntro({ tag, title, description }) {
   return (
-    <motion.div
-      className={`shot ${tall ? "shot-tall" : ""}`}
-      whileHover={{ y: -6 }}
-      transition={{ type: "spring", stiffness: 260, damping: 24 }}
-    >
-      <div className="shot-meta">
-        <span>{label}</span>
-        <span>Notion capture</span>
+    <div className="s-head">
+      <div className="tag">
+        <span className="tag-dot" />
+        {tag}
       </div>
-      <div className="shot-frame">
-        <div className="shot-lines">
-          <span />
-          <span />
-          <span />
-        </div>
-      </div>
-    </motion.div>
+      <h2 className="s-h2">{title}</h2>
+      <p className="s-desc">{description}</p>
+    </div>
   );
 }
 
@@ -112,350 +162,309 @@ export function LandingPage() {
     target: pageRef,
     offset: ["start start", "end end"],
   });
-
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 90,
-    damping: 20,
+  const progress = useSpring(scrollYProgress, {
+    stiffness: 110,
+    damping: 22,
     mass: 0.2,
   });
 
-  const heroPlaneY = useTransform(smoothProgress, [0, 1], ["0%", "18%"]);
-  const orbY = useTransform(smoothProgress, [0, 1], ["0%", "28%"]);
-  const gridOpacity = useTransform(smoothProgress, [0, 0.25], [0.8, 0.3]);
-
   return (
-    <div className="page-shell" ref={pageRef}>
-      <motion.div className="progress-bar" style={{ scaleX: smoothProgress }} />
+    <div ref={pageRef}>
+      <motion.div id="prog" style={{ scaleX: progress, transformOrigin: "0 50%" }} />
+      <Header />
 
-      <header className="site-header">
-        <a className="wordmark" href="#top">
-          Agency Notion Board
-        </a>
-        <nav className="site-nav" aria-label="Primary">
-          <a href="#overview">Overview</a>
-          <a href="#features">Features</a>
-          <a href="#pricing">Pricing</a>
-        </nav>
-      </header>
+      <main>
+        <section className="hero" id="top">
+          <div className="wrap hero-in">
+            <Reveal>
+              <div className="kicker">
+                <span className="kicker-badge">Notion Template</span>
+                For agency work
+              </div>
+              <div
+                className="hero-pressure"
+                aria-label="Run client work from one clean workspace."
+              >
+                <div className="hero-pressure-line hero-pressure-line-wide">
+                  <TextPressure
+                    text="Run client work"
+                    fontFamily="var(--sans)"
+                    flex
+                    alpha={false}
+                    stroke={false}
+                    width
+                    weight
+                    italic
+                    textColor="#191919"
+                    strokeColor="#191919"
+                    minFontSize={24}
+                    maxFontSize={96}
+                  />
+                </div>
+                <div className="hero-pressure-line hero-pressure-line-mid">
+                  <TextPressure
+                    text="from one clean"
+                    fontFamily="var(--sans)"
+                    flex
+                    alpha={false}
+                    stroke={false}
+                    width
+                    weight
+                    italic
+                    textColor="#191919"
+                    strokeColor="#191919"
+                    minFontSize={22}
+                    maxFontSize={88}
+                  />
+                </div>
+                <div className="hero-pressure-line hero-pressure-line-short">
+                  <TextPressure
+                    text="workspace."
+                    fontFamily="var(--sans)"
+                    flex
+                    alpha={false}
+                    stroke={false}
+                    width
+                    weight
+                    italic
+                    textColor="#191919"
+                    strokeColor="#191919"
+                    minFontSize={24}
+                    maxFontSize={92}
+                  />
+                </div>
+              </div>
+              <p className="hero-sub">
+                A focused Notion template with Homebase, Task Directory, Project
+                Directory, and Clients. Simple enough to keep using every day.
+              </p>
+              <div className="pills">
+                <span className="pill">Freelancers</span>
+                <span className="pill">Small agencies</span>
+                <span className="pill">Service teams</span>
+              </div>
+              <div className="actions">
+                <Button>Get the template</Button>
+                <Button secondary href="#clarity">
+                  See how it works
+                </Button>
+              </div>
+            </Reveal>
+          </div>
+        </section>
 
-      <main id="top">
-        <section className="hero">
-          <motion.div className="hero-grid" style={{ opacity: gridOpacity }} />
-          <motion.div className="hero-orb" style={{ y: orbY }} />
-          <motion.div className="hero-plane" style={{ y: heroPlaneY }} />
+        <section className="trust">
+          <div className="wrap trust-in">
+            <span className="trust-lbl">Built for everyday agency work:</span>
+            <div className="trust-chips">
+              <span className="tpill">Homebase</span>
+              <span className="tpill">Task Directory</span>
+              <span className="tpill">Project Directory</span>
+              <span className="tpill">Clients</span>
+            </div>
+          </div>
+        </section>
 
-          <div className="container hero-inner">
-            <div className="hero-copy">
-              <Reveal>
-                <p className="eyebrow">Structured Notion system for modern teams</p>
-              </Reveal>
+        <section id="clarity">
+          <div className="wrap split">
+            <Reveal>
+              <div>
+                <div className="tag">
+                  <span className="tag-dot" />
+                  What it is
+                </div>
+                <h2 className="c-h2">
+                  A minimal agency workspace in Notion, not a bloated second
+                  brain.
+                </h2>
+                <p className="c-p">
+                  This template is designed for client work. It helps you manage
+                  clients, organize projects, track tasks, and run the day from
+                  Homebase.
+                </p>
+                <p className="c-p">
+                  The goal is clarity. Fewer moving parts, less maintenance, and
+                  a structure you can actually keep using after the first week.
+                </p>
+              </div>
+            </Reveal>
+
+            <Reveal delay={0.08}>
+              <div className="four">
+                {workspaceAreas.map((area, index) => (
+                  <div key={area.name} className="ftile">
+                    <div className="ftile-n">0{index + 1}</div>
+                    <h3>{area.name}</h3>
+                    <p>{area.description}</p>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
+        <section className="bg-s" id="flow">
+          <div className="wrap">
+            <Reveal>
+              <SectionIntro
+                tag="How it works"
+                title="Set it up in the same order you already manage client work."
+                description="The onboarding logic stays practical: add clients, create projects, add tasks, then manage the day from Homebase."
+              />
+            </Reveal>
+
+            <div className="split">
+              <div className="steps">
+                {setupSteps.map((item, index) => (
+                  <Reveal key={item.step} delay={index * 0.05}>
+                    <div className="step">
+                      <div className="step-n">0{index + 1}</div>
+                      <div>
+                        <h3>{item.step}</h3>
+                        <p>{item.detail}</p>
+                      </div>
+                    </div>
+                  </Reveal>
+                ))}
+              </div>
+
               <Reveal delay={0.08}>
-                <div className="hero-title-stack" aria-label="The agency workspace that already knows how to run.">
-                  <div className="hero-title-line hero-title-line-wide">
-                    <TextPressure
-                      text="The agency"
-                      width
-                      weight
-                      italic
-                      alpha={false}
-                      flex
-                      textColor="#171411"
-                      strokeColor="#6f7d75"
-                      minFontSize={42}
-                    />
-                  </div>
-                  <div className="hero-title-line">
-                    <TextPressure
-                      text="workspace"
-                      width
-                      weight
-                      italic
-                      alpha={false}
-                      flex
-                      textColor="#171411"
-                      strokeColor="#6f7d75"
-                      minFontSize={44}
-                    />
-                  </div>
-                  <div className="hero-title-line hero-title-line-wide">
-                    <TextPressure
-                      text="that already knows"
-                      width
-                      weight
-                      italic
-                      alpha={false}
-                      flex
-                      textColor="#171411"
-                      strokeColor="#6f7d75"
-                      minFontSize={32}
-                    />
-                  </div>
-                  <div className="hero-title-line">
-                    <TextPressure
-                      text="how to run."
-                      width
-                      weight
-                      italic
-                      alpha={false}
-                      flex
-                      textColor="#171411"
-                      strokeColor="#6f7d75"
-                      minFontSize={38}
-                    />
-                  </div>
+                <div className="flow-preview">
+                  <HeroPreview />
                 </div>
               </Reveal>
-              <Reveal delay={0.16}>
-                <p className="hero-body">
-                  Agency Notion Board is a fully designed workspace for teams
-                  managing multiple projects, tasks, notes, and workflows in one
-                  clear operating system. Add your data and begin immediately.
-                </p>
-              </Reveal>
-              <Reveal delay={0.24}>
-                <div className="hero-actions">
-                  <PrimaryButton>Buy Template</PrimaryButton>
-                  <PrimaryButton secondary href="#features">
-                    View Structure
-                  </PrimaryButton>
-                </div>
-              </Reveal>
-            </div>
-
-            <div className="hero-visual-wrap">
-              <PreviewPanel />
-            </div>
-          </div>
-
-          <div className="hero-marquee" aria-hidden="true">
-            <div className="hero-marquee-track">
-              {[...marqueeItems, ...marqueeItems].map((item, index) => (
-                <span key={`${item}-${index}`}>{item}</span>
-              ))}
             </div>
           </div>
         </section>
 
-        <section className="section section-overview" id="overview">
-          <div className="container overview-grid">
+        <section className="bg-dark" id="inside">
+          <div className="wrap">
             <Reveal>
-              <SectionHeading
-                eyebrow="Product Overview"
-                title="Built for teams that need structure before they need more software."
-                body="This workspace exists for the moment when projects multiply, context gets fragmented, and the team starts rebuilding the same system every quarter. Instead of starting from a blank page, you step into a considered framework."
+              <SectionIntro
+                tag="What’s inside"
+                title="Four core areas, each with one clear job."
+                description="The workspace stays compact on purpose so daily use feels clean instead of overwhelming."
               />
             </Reveal>
 
-            <Reveal delay={0.12} className="overview-note">
-              <p>
-                It combines project visibility, task execution, note capture,
-                and knowledge continuity in one ready-made Notion environment.
-              </p>
-              <p>
-                The point is speed with order: not another template library, but
-                one operating board that is already structured and ready to run.
-              </p>
-            </Reveal>
-          </div>
-        </section>
-
-        <section className="section" id="features">
-          <div className="container">
-            <Reveal>
-              <SectionHeading
-                eyebrow="Feature Set"
-                title="Every area has a specific job, and every job connects back to the system."
-                body="The template is modular without feeling fragmented. Each part is designed to be useful on its own and more valuable together."
-              />
-            </Reveal>
-
-            <div className="feature-list">
-              {features.map((feature, index) => (
-                <Reveal key={feature.title} delay={index * 0.06}>
-                  <motion.article
-                    className="feature-row"
-                    whileHover={{ x: 6 }}
-                    transition={{ type: "spring", stiffness: 280, damping: 24 }}
-                  >
-                    <div className="feature-index">0{index + 1}</div>
-                    <div className="feature-copy">
-                      <h3>{feature.title}</h3>
-                      <p>{feature.description}</p>
-                    </div>
-                    <div className="feature-visual">
-                      <span>{feature.visual}</span>
-                    </div>
-                  </motion.article>
+            <div className="ic-grid">
+              {workspaceAreas.map((area, index) => (
+                <Reveal key={area.name} delay={index * 0.05}>
+                  <div className="ic">
+                    <span className="ic-n">0{index + 1}</span>
+                    <h3>{area.name}</h3>
+                    <p>{area.description}</p>
+                    <ul className="ic-pts">
+                      {area.points.map((point) => (
+                        <li key={point}>{point}</li>
+                      ))}
+                    </ul>
+                  </div>
                 </Reveal>
               ))}
             </div>
           </div>
         </section>
 
-        <section className="section section-system">
-          <div className="container system-grid">
+        <section>
+          <div className="wrap split">
             <Reveal>
-              <SectionHeading
-                eyebrow="System Explanation"
-                title="One workspace, several layers, no disconnected operating logic."
-                body="The dashboard gives orientation, tasks give execution, projects give context, and notes preserve memory. Each area is connected so teams can move from overview to detail without switching mental models."
-              />
-            </Reveal>
-
-            <Reveal delay={0.14}>
-              <motion.div
-                className="system-diagram"
-                whileHover={{ scale: 1.01 }}
-                transition={{ type: "spring", stiffness: 240, damping: 24 }}
-              >
-                <div className="diagram-center">Central Dashboard</div>
-                <div className="diagram-node diagram-node-top">Projects</div>
-                <div className="diagram-node diagram-node-right">Tasks</div>
-                <div className="diagram-node diagram-node-bottom">Knowledge</div>
-                <div className="diagram-node diagram-node-left">Notes</div>
-                <span className="diagram-line line-1" />
-                <span className="diagram-line line-2" />
-                <span className="diagram-line line-3" />
-                <span className="diagram-line line-4" />
-              </motion.div>
-            </Reveal>
-          </div>
-        </section>
-
-        <section className="section section-shots">
-          <div className="container">
-            <Reveal>
-              <SectionHeading
-                eyebrow="Screenshots"
-                title="Designed to be replaced with real product views whenever you are ready."
-                body="Use these placeholders for dashboard captures, board views, filtered task lists, or database relationships."
-              />
-            </Reveal>
-
-            <div className="shots-grid">
-              <Reveal><ScreenshotPlaceholder label="Dashboard overview" tall /></Reveal>
-              <Reveal delay={0.08}><ScreenshotPlaceholder label="Project tracker" /></Reveal>
-              <Reveal delay={0.16}><ScreenshotPlaceholder label="Task manager" /></Reveal>
-              <Reveal delay={0.24}><ScreenshotPlaceholder label="Knowledge base" tall /></Reveal>
-            </div>
-          </div>
-        </section>
-
-        <section className="section section-video">
-          <div className="container video-grid">
-            <Reveal>
-              <SectionHeading
-                eyebrow="Video Demo"
-                title="Show the workspace in motion."
-                body="Replace this area with a walkthrough, loom-style demo, or short product film that shows how the system moves from overview to execution."
-              />
-            </Reveal>
-            <Reveal delay={0.12}>
-              <motion.div
-                className="video-placeholder"
-                whileHover={{ y: -4 }}
-                transition={{ type: "spring", stiffness: 260, damping: 24 }}
-              >
-                <button className="play-button" type="button" aria-label="Play demo">
-                  <span />
-                </button>
-                <div className="video-labels">
-                  <span>Demo Video Placeholder</span>
-                  <span>Replace with embed or hosted player</span>
+              <div>
+                <div className="tag">
+                  <span className="tag-dot" />
+                  Who it’s for
                 </div>
-              </motion.div>
-            </Reveal>
-          </div>
-        </section>
-
-        <section className="section section-setup">
-          <div className="container">
-            <Reveal>
-              <SectionHeading
-                eyebrow="Setup"
-                title="A short setup path by design."
-                body="The workspace is meant to remove the slow part. You are not expected to architect databases, connect every view, or invent a logic tree from zero."
-              />
+                <h2 className="c-h2">
+                  For people managing real client work, not maintaining a
+                  complicated internal system.
+                </h2>
+                <p className="c-p">
+                  This fits freelancers, boutique agencies, creative operators,
+                  and service teams who want clarity inside Notion without extra
+                  overhead.
+                </p>
+              </div>
             </Reveal>
 
-            <div className="setup-list">
-              {setupSteps.map((item, index) => (
-                <Reveal key={item.step} delay={index * 0.08}>
-                  <motion.div
-                    className="setup-item"
-                    whileHover={{ y: -5 }}
-                    transition={{ type: "spring", stiffness: 280, damping: 24 }}
-                  >
-                    <span className="setup-number">0{index + 1}</span>
-                    <div>
-                      <h3>{item.step}</h3>
-                      <p>{item.detail}</p>
-                    </div>
-                  </motion.div>
+            <div className="aud">
+              {audiences.map((item, index) => (
+                <Reveal key={item} delay={index * 0.05}>
+                  <div className="ar">
+                    <div className="ar-n">0{index + 1}</div>
+                    <div className="ar-t">{item}</div>
+                  </div>
                 </Reveal>
               ))}
             </div>
           </div>
         </section>
 
-        <section className="section section-pricing" id="pricing">
-          <div className="container pricing-wrap">
+        <section className="bg-s" id="diff">
+          <div className="wrap">
             <Reveal>
-              <SectionHeading
-                eyebrow="Pricing"
-                title="One purchase. One operating system. Immediate use."
-                body="For teams that want a structured workspace without spending internal time building one from scratch."
-                align="center"
+              <SectionIntro
+                tag="Why it’s different"
+                title="Most Notion templates fail because they ask you to maintain too much."
+                description="This one is narrower by design. It focuses on the parts you actually need to manage agency work day to day."
               />
             </Reveal>
 
-            <Reveal delay={0.12}>
-              <motion.div
-                className="pricing-card"
-                whileHover={{ y: -8 }}
-                transition={{ type: "spring", stiffness: 250, damping: 22 }}
-              >
-                <div className="pricing-topline">
-                  <span>Agency Notion Board</span>
-                  <span>One-time payment</span>
+            <div className="d4">
+              {differentiators.map((item) => (
+                <Reveal key={item.title}>
+                  <div className="dc">
+                    <div className="dc-bar" />
+                    <h3>{item.title}</h3>
+                    <p>{item.body}</p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+
+            <Reveal delay={0.08}>
+              <div className="cmp">
+                <div className="cc">
+                  <div className="cc-l">Bloated template</div>
+                  <ul>
+                    <li>Too many dashboards to maintain</li>
+                    <li>Overcomplicated setup before work starts</li>
+                    <li>Feels impressive at first, then gets ignored</li>
+                  </ul>
                 </div>
-                <div className="pricing-amount">
-                  <span className="currency">$</span>
-                  <span className="number">100</span>
+                <div className="cc cca">
+                  <div className="cc-l">This workspace</div>
+                  <ul>
+                    <li>Four connected working areas</li>
+                    <li>Direct setup flow for client work</li>
+                    <li>Simple enough to keep using daily</li>
+                  </ul>
                 </div>
-                <p>
-                  Fully structured workspace for projects, tasks, notes, and
-                  team operations. Duplicate it, personalize it, and start
-                  using it right away.
-                </p>
-                <ul className="pricing-points">
-                  <li>Central dashboard overview</li>
-                  <li>Task and project tracking</li>
-                  <li>Knowledge and notes structure</li>
-                  <li>Ready-to-use workspace setup</li>
-                </ul>
-                <PrimaryButton className="pricing-button">Buy Template</PrimaryButton>
-              </motion.div>
+              </div>
             </Reveal>
           </div>
         </section>
 
-        <section className="section section-faq">
-          <div className="container faq-grid">
+        <section>
+          <div className="wrap split">
             <Reveal>
-              <SectionHeading
-                eyebrow="FAQ"
-                title="Practical questions, answered clearly."
-                body="The product is meant to feel straightforward before purchase and even simpler after duplication."
-              />
+              <div>
+                <div className="tag">
+                  <span className="tag-dot" />
+                  FAQ
+                </div>
+                <h2 className="c-h2">Straight answers for first-time users.</h2>
+                <p className="c-p">
+                  The product is simple, so the questions should be simple too.
+                </p>
+              </div>
             </Reveal>
 
-            <div className="faq-list">
-              {faqs.map((item, index) => (
+            <div className="faq-w">
+              {faqItems.map((item, index) => (
                 <Reveal key={item.question} delay={index * 0.05}>
-                  <details className="faq-item">
+                  <details className="fq">
                     <summary>{item.question}</summary>
-                    <p>{item.answer}</p>
+                    <div className="fq-b">{item.answer}</div>
                   </details>
                 </Reveal>
               ))}
@@ -463,22 +472,74 @@ export function LandingPage() {
           </div>
         </section>
 
-        <section className="section final-cta">
-          <div className="container final-cta-inner">
+        <section className="bg-s" id="pricing">
+          <div className="wrap">
             <Reveal>
-              <p className="eyebrow">Final CTA</p>
-              <h2>
-                Start with a system that is already
-                <br />
-                designed to hold real work.
-              </h2>
-              <p>
-                Agency Notion Board gives teams a faster route to clarity,
-                consistency, and daily momentum.
-              </p>
+              <SectionIntro
+                tag="Pricing"
+                title="Simple pricing for a workspace that stays simple to use."
+                description="One payment. Immediate access. No subscription and no extra setup layer after purchase."
+              />
             </Reveal>
-            <Reveal delay={0.1}>
-              <PrimaryButton>Buy Template</PrimaryButton>
+
+            <Reveal delay={0.08}>
+              <div className="price-card">
+                <div className="price-top">
+                  <div>
+                    <div className="price-label">Agency Workspace</div>
+                    <h3>One-time access</h3>
+                  </div>
+                  <div className="price-value">
+                    <span className="price-currency">$</span>
+                    <span className="price-number">100</span>
+                  </div>
+                </div>
+
+                <div className="price-grid">
+                  <div className="price-copy">
+                    <p>
+                      A clean Notion template for client work with Homebase,
+                      Task Directory, Project Directory, and Clients.
+                    </p>
+                    <ul className="price-points">
+                      <li>Focused agency workspace</li>
+                      <li>Minimal setup flow</li>
+                      <li>Built for freelancers and small teams</li>
+                      <li>Ready to duplicate and use</li>
+                    </ul>
+                  </div>
+
+                  <div className="price-actions">
+                    <Button>Get the template</Button>
+                    <Button secondary href="#inside">
+                      Review what’s inside
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
+        <section className="cta-s" id="cta">
+          <div className="cta-glow" />
+          <div className="wrap cta-in">
+            <Reveal>
+              <h2 className="cta-h">
+                Start with a cleaner system
+                <br />
+                for client work.
+              </h2>
+              <p className="cta-p">
+                A focused agency workspace in Notion with Homebase, Task
+                Directory, Project Directory, and Clients.
+              </p>
+              <div className="cta-acts">
+                <Button>Use the template</Button>
+                <Button secondary href="#clarity">
+                  Review the structure
+                </Button>
+              </div>
             </Reveal>
           </div>
         </section>
