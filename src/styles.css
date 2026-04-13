@@ -263,9 +263,6 @@ section {
   grid-template-columns: 1fr;
   gap: 0;
   align-items: start;
-  max-width: 760px;
-  margin-left: 0;
-  margin-right: auto;
 }
 
 .hero-in > * {
@@ -298,27 +295,22 @@ section {
 
 .hero-pressure {
   display: grid;
-  gap: 0;
+  gap: clamp(4px, 0.8vw, 10px);
   margin-bottom: 22px;
   width: 100%;
+  max-width: 100%;
+  overflow: hidden;
 }
 
 .hero-pressure-line {
   position: relative;
   width: 100%;
-  height: clamp(46px, 7vw, 90px);
+  min-height: clamp(52px, 7.6vw, 96px);
+  height: auto;
 }
 
-.hero-pressure-line-wide {
-  max-width: none;
-}
-
-.hero-pressure-line-mid {
-  max-width: none;
-}
-
-.hero-pressure-line-short {
-  max-width: none;
+.hero-pressure-line-4 {
+  min-height: clamp(40px, 6.2vw, 74px);
 }
 
 .hero-pressure .text-pressure-title {
@@ -1205,7 +1197,11 @@ details.fq[open] summary::after {
   }
 
   .hero-pressure-line {
-    height: clamp(38px, 12vw, 72px);
+    min-height: clamp(42px, 12vw, 74px);
+  }
+
+  .hero-pressure-line-4 {
+    min-height: clamp(28px, 10vw, 50px);
   }
 
   .actions,

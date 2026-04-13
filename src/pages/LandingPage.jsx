@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 import TextPressure from "../components/TextPressure";
 import {
@@ -156,6 +156,100 @@ function SectionIntro({ tag, title, description }) {
   );
 }
 
+function ResponsiveHeroTitle() {
+  const titleRef = useRef(null);
+  const [titleWidth, setTitleWidth] = useState(0);
+  const [lineSet, setLineSet] = useState([
+    { text: "Run client work", min: 24, max: 96 },
+    { text: "from one clean", min: 22, max: 88 },
+    { text: "workspace.", min: 24, max: 92 },
+  ]);
+
+  useEffect(() => {
+    if (!titleRef.current || typeof ResizeObserver === "undefined") return;
+
+    const updateLineSet = () => {
+      const width = titleRef.current?.getBoundingClientRect().width ?? 0;
+      setTitleWidth(width);
+
+      if (width <= 340) {
+        setLineSet([
+          { text: "Run", min: 14, max: 42 },
+          { text: "client work", min: 14, max: 42 },
+          { text: "from one", min: 14, max: 40 },
+          { text: "clean workspace.", min: 14, max: 38 },
+        ]);
+        return;
+      }
+
+      if (width <= 480) {
+        setLineSet([
+          { text: "Run client", min: 16, max: 54 },
+          { text: "work from", min: 16, max: 54 },
+          { text: "one clean", min: 16, max: 52 },
+          { text: "workspace.", min: 16, max: 52 },
+        ]);
+        return;
+      }
+
+      if (width <= 760) {
+        setLineSet([
+          { text: "Run client", min: 20, max: 72 },
+          { text: "work from", min: 20, max: 72 },
+          { text: "one clean", min: 20, max: 68 },
+          { text: "workspace.", min: 20, max: 72 },
+        ]);
+        return;
+      }
+
+      setLineSet([
+        { text: "Run client work", min: 24, max: 96 },
+        { text: "from one clean", min: 22, max: 88 },
+        { text: "workspace.", min: 24, max: 92 },
+      ]);
+    };
+
+    updateLineSet();
+
+    const resizeObserver = new ResizeObserver(updateLineSet);
+    resizeObserver.observe(titleRef.current);
+
+    return () => {
+      resizeObserver.disconnect();
+    };
+  }, []);
+
+  return (
+    <div
+      ref={titleRef}
+      className="hero-pressure"
+      aria-label="Run client work from one clean workspace."
+    >
+      {lineSet.map((line, index) => (
+        <div
+          key={line.text}
+          className={`hero-pressure-line hero-pressure-line-${lineSet.length} hero-pressure-line-${index + 1}`}
+        >
+          <TextPressure
+            text={line.text}
+            fontFamily="var(--sans)"
+            flex={false}
+            alpha={false}
+            stroke={false}
+            width={titleWidth > 640}
+            weight
+            italic
+            textColor="#191919"
+            strokeColor="#191919"
+            minFontSize={line.min}
+            maxFontSize={line.max}
+          />
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function LandingPage() {
   const pageRef = useRef(null);
   const { scrollYProgress } = useScroll({
@@ -181,59 +275,7 @@ export function LandingPage() {
                 <span className="kicker-badge">Notion Template</span>
                 For agency work
               </div>
-              <div
-                className="hero-pressure"
-                aria-label="Run client work from one clean workspace."
-              >
-                <div className="hero-pressure-line hero-pressure-line-wide">
-                  <TextPressure
-                    text="Run client work"
-                    fontFamily="var(--sans)"
-                    flex
-                    alpha={false}
-                    stroke={false}
-                    width
-                    weight
-                    italic
-                    textColor="#191919"
-                    strokeColor="#191919"
-                    minFontSize={24}
-                    maxFontSize={96}
-                  />
-                </div>
-                <div className="hero-pressure-line hero-pressure-line-mid">
-                  <TextPressure
-                    text="from one clean"
-                    fontFamily="var(--sans)"
-                    flex
-                    alpha={false}
-                    stroke={false}
-                    width
-                    weight
-                    italic
-                    textColor="#191919"
-                    strokeColor="#191919"
-                    minFontSize={22}
-                    maxFontSize={88}
-                  />
-                </div>
-                <div className="hero-pressure-line hero-pressure-line-short">
-                  <TextPressure
-                    text="workspace."
-                    fontFamily="var(--sans)"
-                    flex
-                    alpha={false}
-                    stroke={false}
-                    width
-                    weight
-                    italic
-                    textColor="#191919"
-                    strokeColor="#191919"
-                    minFontSize={24}
-                    maxFontSize={92}
-                  />
-                </div>
-              </div>
+              <ResponsiveHeroTitle />
               <p className="hero-sub">
                 A focused Notion template with Homebase, Task Directory, Project
                 Directory, and Clients. Simple enough to keep using every day.

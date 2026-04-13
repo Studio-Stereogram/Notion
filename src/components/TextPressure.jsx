@@ -34,10 +34,12 @@ function TextPressure({
   const cursorRef = useRef({ x: 0, y: 0 });
   const mouseRef = useRef({ x: 0, y: 0 });
   const timeoutRef = useRef(null);
+  const lastMeasuredWidthRef = useRef(0);
 
   const [fontSize, setFontSize] = useState(minFontSize);
   const [scaleY, setScaleY] = useState(1);
   const [lineHeight, setLineHeight] = useState(1);
+  const [fitScale, setFitScale] = useState(1);
 
   const chars = text.split("");
 
@@ -82,6 +84,12 @@ function TextPressure({
         width: containerWidth,
         height: containerHeight,
       } = containerRef.current.getBoundingClientRect();
+      const roundedWidth = Math.round(containerWidth);
+
+      if (roundedWidth === lastMeasuredWidthRef.current) {
+        return;
+      }
+      lastMeasuredWidthRef.current = roundedWidth;
 
       let nextFontSize = containerWidth / Math.max(chars.length / 2.1, 1);
       nextFontSize = Math.max(nextFontSize, minFontSize);
@@ -91,13 +99,23 @@ function TextPressure({
 
       setFontSize(nextFontSize);
       setScaleY(1);
-      setLineHeight(0.88);
+      setLineHeight(0.94);
+      setFitScale(1);
 
       requestAnimationFrame(() => {
-        if (!titleRef.current || !scale) return;
-        const titleRect = titleRef.current.getBoundingClientRect();
-        if (!titleRect.height) return;
-        const ratio = containerHeight / titleRect.height;
+        if (!titleRef.current) return;
+        const renderedTitleRect = titleRef.current.getBoundingClientRect();
+        const nextFitScale = Math.min(1, (containerWidth / renderedTitleRect.width) * 0.98);
+
+        if (nextFitScale < 1) {
+          setFitScale(nextFitScale);
+          setLineHeight(1);
+        }
+
+        if (!scale) return;
+        const scaledTitleRect = titleRef.current.getBoundingClientRect();
+        if (!scaledTitleRect.height) return;
+        const ratio = containerHeight / scaledTitleRect.height;
         setScaleY(ratio);
         setLineHeight(ratio);
       });
@@ -134,7 +152,12 @@ function TextPressure({
 
       if (titleRef.current) {
         const titleRect = titleRef.current.getBoundingClientRect();
+        const containerWidth =
+          containerRef.current?.getBoundingClientRect().width ?? titleRect.width;
         const maxDist = Math.max(titleRect.width / 2, 1);
+        const wdthMax =
+          containerWidth <= 360 ? 100 : containerWidth <= 480 ? 108 : containerWidth <= 640 ? 122 : 150;
+        const widthEnabled = width && containerWidth > 640;
 
         spansRef.current.forEach((span) => {
           if (!span) return;
@@ -146,7 +169,9 @@ function TextPressure({
           };
 
           const distance = dist(mouseRef.current, charCenter);
-          const wdth = width ? Math.floor(getAttr(distance, maxDist, 5, 200)) : 100;
+          const wdth = widthEnabled
+            ? Math.floor(getAttr(distance, maxDist, 20, wdthMax))
+            : 100;
           const wght = weight ? Math.floor(getAttr(distance, maxDist, 100, 900)) : 400;
           const italValue = italic
             ? getAttr(distance, maxDist, 0, 1).toFixed(2)
@@ -191,8 +216,8 @@ function TextPressure({
 
         .text-pressure-flex {
           display: flex;
-          justify-content: space-between;
-          gap: 0.02em;
+          justify-content: flex-start;
+          gap: 0;
         }
 
         .text-pressure-stroke span {
@@ -240,8 +265,8 @@ function TextPressure({
           fontFamily,
           fontSize,
           lineHeight,
-          transform: `scale(1, ${scaleY})`,
-          transformOrigin: "center top",
+          transform: `scale(${fitScale}, ${scaleY * fitScale})`,
+          transformOrigin: "left top",
           margin: 0,
           textAlign: "left",
           whiteSpace: "nowrap",
